@@ -178,16 +178,8 @@ prefix = `$iothub/things/{thingId}/shadows/name/default`
   "data" : {...}
 }
 ```
-#### rpc 
-设备调用云端方法？？ 必要性待讨论
 
-- {devprefix}/**rpc**/{methodName}/req  		d2s
-- {devprefix}/**rpc**/{methodName}/resp 		s2d
-#### OTA
-> 未在 tio 中实现，可在 tio 外部参照该定义实现
 
-- {devprefix}/**ota**/task   	               下发OTA升级任务， 	s2d
-- {devprefix}/**ota**/task/result 	OTA 升级任务状态上报 	d2s
 ### 数据格式
 #### thing lifecycle 通知
 > 暂未实现
@@ -412,74 +404,7 @@ prefix = `$iothub/things/{thingId}/shadows/name/default`
     "version": version
 }
 ```
-#### OTA 任务
-> 规范 OTA 的消息和 topic ，但 tio 本身暂不实现 OTA 功能
 
-```json
-{
-  "clientToken": "xxx",										// 任务生成方指定
-  "taskId": "xxx", 												// ota 任务 id
-  "type": "app", 													// ota 类型，app/appconfig/os 等
-  "meta": {                               // meta 内字段信息可选、可扩展
-    "version": "1.0.3",				
-    "md5": "5d41402abc4b2a76b971017c592", // ota 文件 md5 
-		"content-type": "application/octet-stream", // 文件格式
-		"content-length": 1570000             // 文件大小
-  },
-  "fileUrl" "https://a/fw-v1.0.3.bin"  		// 更新包地址，一般是 http/https 文件地址
-}
-```
-#### OTA 任务响应
-任务一共有这几种状态：`pending`, `ongoing`, `done`, `failed`, `canceled`
-设备上报的状态只有：`ongoing`, `done`, `failed`
-```json
-{
-  "clientToken": "xxx",				 // 原请求 clientToken
-  "taskId": "xxx", 						 // ota 任务 id
-  "status": "ongoing",         // 状态
-  "progress": 80,              // 0-100 百分比 ， 在 status 为 ongoing 时有
-  "errCode": 1400,             // 错误码，在 status 为 failed 时有
-  "errMsg": "invalid url",     // 错误 message，在 status 为 failed 时有
-  "timestamp": 1662514061000,  // ms
-}
-```
-
-示例：
-```json
-{
-  "clientToken": "xxx",				// 原请求 clientToken
-  "status": "ongoing",
-  "progress": 80,              // 0-100 百分比
-  "timestamp": 1662514061000,  // ms
-}
-```
-
-```json
-{
-  "clientToken": "xxx",				// 原请求 clientToken
-  "status": "done",
-  "timestamp": 1662514061000,  // ms
-}
-```
-
-```json
-{
-  "clientToken": "xxx",				// 原请求 clientToken
-  "status": "failed",
-  "errCode": 1400,             // 错误码
-  "errMsg": "invalid url",     // 错误 message
-  "timestamp": 1662514061000,  // ms
-}
-```
-| 错误码 | 错误内容 |
-| --- | --- |
-| 400 | PARAM_ERROR， 参数错误 |
-| 500 | INTERNAL_ERROR，未知错误 |
-| 1400 | FILE_URL_ERROR， url 无效 |
-| 1401 | FILE_DOWNLOAD_FAILED，下载失败 |
-| 1402 | FILE_CHECKSUM_ERROR，校验错误 |
-| 1403 | FILE_CONTENT_ERROR，文件内容错误 |
-| 1404 | FILE_NO_SPACE，设备空间不足 |
 
 #### ntp 客户端请求消息
 ```json
