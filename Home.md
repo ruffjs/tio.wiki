@@ -96,17 +96,17 @@
     },
     "reported": {
       "connectivity": {
-        "type": : {
+        "type": {
           "timstamp": 1662514061000
         }
       },
       "config": {
-        "period": : {
+        "period": {
           "timstamp": 1662514061000
         },
-        "status": ": {
+        "status": {
           "timstamp": 1662514061000
-        }"
+        }
       }
     }
   }
