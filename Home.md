@@ -10,7 +10,7 @@
 - 方便私有化部署
 - 统一解决一类问题（设备和服务端的交互），不重复造轮子，提高效率，有所积累
 
-> 影子模型 主要参考 aws iot 和 azure
+> 影子模型 主要参考 aws iot 和 azure。初次接触该概念的可以参考 [AWS IoT Shadow](https://docs.aws.amazon.com/iot/latest/developerguide/device-shadow-document.html)、[Azure Device Twin](https://learn.microsoft.com/zh-cn/azure/iot-hub/iot-hub-devguide-device-twins)、[阿里云设备影子](https://help.aliyun.com/document_detail/53930.html)，本文不赘述。
 
 # 基本架构
 <img src="https://cdn.nlark.com/yuque/0/2023/jpeg/535760/1688440583655-d2e59943-21af-438f-a635-6606a0bdeac9.jpeg" style="max-width: 500px;" />
@@ -124,7 +124,7 @@
 
 - {devprefix}/**messages**/property  	设备指标属性上报 d2s，数据格式待定义
 - {devprefix}/**messages**/will/# 		设备遗言消息 d2s ，格式由设备自定义
-- {devprefix}/**presence**	设备状态变化(上下线） s2s [数据格式](#yKAoU)
+- {devprefix}/**presence**	设备状态变化(上下线） s2s [数据格式](#presence-上下线通知)
 
 用户消息
 
@@ -137,31 +137,32 @@ prefix = `$iothub/things/{thingId}/shadows/name/default`
 设备获取 shadow
 
 - {prefix}/get  			设备获取 shadow，d2s， payload 空对象 `{}`
-- {prefix}/get/accepted 		成功获取 shadow，s2d ， [shadow 格式](#XCEE7)
-- {prefix}/get/rejected 		拒绝获取 shadow，s2d，  [shadow 请求响应](#jBz8M)
+- {prefix}/get/accepted 		成功获取 shadow，s2d ， [shadow 格式](#shadow-accepted-响应)
+- {prefix}/get/rejected 		拒绝获取 shadow，s2d，  [shadow 请求响应](#shadow-rejected-请求响应)
 
 设备更新 shadow（只能对 `reported`更新） 
 
-- {prefix}/update  			更新请求 ，d2s， [shadow更新请求](#EYT8W)
-- {prefix}/update/accepted  	接受更新结果的回复 ， s2d， [shadow /accepted 请求响应](#XCEE7)
-- {prefix}/update/rejected	拒绝更新的回复，s2d， [shadow /rejected 请求响应](#jBz8M)
+- {prefix}/update  			更新请求 ，d2s， [shadow更新请求](#shadow-更新请求)
+- {prefix}/update/accepted  	接受更新结果的回复 ， s2d， [shadow /accepted 请求响应](#shadow-accepted-响应)
+- {prefix}/update/rejected	拒绝更新的回复，s2d， [shadow /rejected 请求响应](#shadow-rejected-请求响应)
 
 设备对 shadow `reported` 更新或者服务端对shadow `desired` 更新成功后，产生以下两个 topic 的数据通知
 
-- {prefix}/update/documents  设备 shadow 属性上报变化，s2s， [shadow更新格式](#UGhsg)
-- {prefix}/update/delta 		shadow delta 通知， s2d， [shadow更新格式](#UGhsg)
+- {prefix}/update/documents  设备 shadow 属性上报变化，s2s， [shadow更新格式](#shadow-更新通知)
+- {prefix}/update/delta 		shadow delta 通知， s2d， [shadow更新格式](#shadow-delta-变化通知)
 #### ntp
 > 对于没有能力集成常规 ntp 服务的设备来说， tio 提供了 ntp 相关的 topic 和消息，供设备得到尽量准确的时间校准。参考了阿[里云物联网平台ntp服务](https://help.aliyun.com/document_detail/102509.html?spm=a2c4g.2326302.0.i1)的设计。
 
-- `$iothub/things/{thingId}/req` d2s [ntp客户端请求](#uqC9T)
-- `$iothub/things/{thingId}/resp`s2d [ntp服务的响应](#jXOMK)
+- `$iothub/things/{thingId}/req` d2s [ntp客户端请求](#ntp-服务的响应消息)
+- `$iothub/things/{thingId}/resp`s2d [ntp服务的响应](#ntp-服务的响应消息)
+
 #### method
 设备直接方法
 
 - {devprefix}/**methods**/{name}/req  		s2d
 ```json
 {		
-  "clientToken": "xxx",  			 // iothub 生成
+  "clientToken": "xxx",        // tio 生成，用于请求响应的对应
   "data": {                    // 所有合法 json 值
     "input1": "someInput",
     "input2": "anotherInput"
@@ -173,7 +174,7 @@ prefix = `$iothub/things/{thingId}/shadows/name/default`
 ```json
 {
   "clientToken": "xxx",    // 和 req 收到的对应
-  "code": 200, 					 	 // 类似 http，400 请求参数错误， 404 设备不存在， 504 设备超时未响应
+  "code": 200, 		   // 类似 http，400 请求参数错误， 404 设备不存在， 504 设备超时未响应
   "messge": "OK",
   "data" : {...}
 }
@@ -278,9 +279,9 @@ prefix = `$iothub/things/{thingId}/shadows/name/default`
 #### shadow /rejected 请求响应
 ```json
 {
-  "clientToken": "xxx",				// 原请求 clientToken
-  "code": 200, 							  // 类 http status code
-  "message": "OK",  					// 错误信息
+  "clientToken": "xxx",	      // 原请求 clientToken
+  "code": 200, 		      // 类 http status code
+  "message": "OK",  	      // 错误信息
   "timestamp": 1662514061000  // 响应产生时间，精度到毫秒
 }
 ```
@@ -430,7 +431,7 @@ prefix = `$iothub/things/{thingId}/shadows/name/default`
 }
 ```
 以下在说明接口返回值时仅说明 data 部分。
-> 详细接口定义见 tio swagger 文档 
+> 详细接口定义见 [tio 接口文档](https://ruffjs.github.io/tio/)，若要调试接口，请运行 tio 
 
 ### thing
 > 对设备状态、配置等更多的功能建议用 shadow， thing 接口只提供最基础必要的功能
@@ -442,7 +443,7 @@ prefix = `$iothub/things/{thingId}/shadows/name/default`
 ### shadow
 
 - PUT / api/v1/things/{thingId}/shadows/default/state/desired 设置
-- GET / api/v1/thigns/shadows/query  通过 SQL 语句查询 shadow 信息列表
+- GET / api/v1/thigns/shadows/query  通过 “SQL 语句” （非直接对应 DB 表的 SQL） 查询 shadow 列表，让 shadow 的字段可被 select 和当做条件过滤，提供了高度灵活的使用方式。具体见 swagger api 文档
 - GET / api/v1/things/{thingId}/shadows/default 获取 shadow 信息
 ### direct-mothod
 
