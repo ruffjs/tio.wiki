@@ -79,13 +79,13 @@ TIO 支持查询 Shadow 时使用简单的 SQL 语句，为此工具提供了支
 
 #### 创建客户端
 
-有 5 个入口可以打开如下 MQTT 连接配置界面：
+有 4 个入口可以打开如下 MQTT 连接配置界面：
 
 <img width="1215" alt="image" src="https://github.com/ruffjs/tio/assets/16883350/9a2a67b3-438b-4eb6-82f4-72e4c174f96e">
 
-分别是 MQTT Clients 面板列表栏右上角的常规按钮、MQTT Clients 面板列表栏和详情栏为空时的引导按钮、Thing 详情页左侧的引导按钮（仅当 Thing 暂未关联客户端时）、以及 Set Reported 时触发的被动创建。
+分别是 MQTT Clients 面板列表栏右上角的常规按钮、MQTT Clients 面板详情栏为空时的引导按钮、Thing 详情页左侧的引导按钮（仅当 Thing 暂未关联客户端时）、以及 Set Reported 时触发的被动创建。
 
-前三个入口打开通用创建，可以选择角色、输入和选择 Username，后两个为关联创建，已经绑定了角色、Username 和 Password。
+前 2 个入口打开通用创建，可以选择角色、输入和选择 Username，后两个为关联创建，已经绑定了角色、Username 和 Password。
 
 不论哪种创建模式都可以配置高级选项和遗言。
 
