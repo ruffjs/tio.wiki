@@ -6,19 +6,19 @@
 
 为方便与所属tio集成，工具被设计为单页面应用形式，整个顶部状态栏、页面工作区和工具区构成，其中工作区可呈现为 Thing 列表页和 Thing 详情页，而 MQTT Clients 和 HTTP Logs 等位于工具区。如下图所示：
 
-<img width="980" alt="TIO Playground" src="https://github.com/ruffjs/tio/assets/16883350/29d3927f-7a04-4710-93c9-1656b16e378d">
+<img width="1215" alt="TIO Playground" src="https://github.com/ruffjs/tio/assets/16883350/29d3927f-7a04-4710-93c9-1656b16e378d">
 
 工具区可折叠和最大化，如图所示：
 
-<img width="480" alt="折叠，初始状态" src="https://github.com/ruffjs/tio/assets/16883350/7ca731ed-c751-47ea-bcd3-045efaf9f5e0">
+<img width="1215" alt="折叠，初始状态" src="https://github.com/ruffjs/tio/assets/16883350/7ca731ed-c751-47ea-bcd3-045efaf9f5e0">
 
-<img width="480" alt="最大化" src="https://github.com/ruffjs/tio/assets/16883350/c897f77b-5bcf-4320-8cda-d65b79a38394">
+<img width="1215" alt="最大化" src="https://github.com/ruffjs/tio/assets/16883350/c897f77b-5bcf-4320-8cda-d65b79a38394">
 
 ## 功能
 
 ### 添加 Thing
 
-<img width="980" alt="image" src="https://github.com/ruffjs/tio/assets/16883350/a754b3e6-81fd-4747-90f1-a5c9dba11508">
+<img width="1215" alt="image" src="https://github.com/ruffjs/tio/assets/16883350/a754b3e6-81fd-4747-90f1-a5c9dba11508">
 
 在列表页面点击右上角按钮，弹出添加窗口，输入 thingId 和密码提交即可。
 
@@ -28,17 +28,17 @@
 
 TIO 支持查询 Shadow 时使用简单的 SQL 语句，为此工具提供了支持 SQL 语句提示的输入框，如下图所示：
 
-<img width="980" alt="image" src="https://github.com/ruffjs/tio/assets/16883350/afe3ea9c-6f00-4557-aa77-b1daca1868a5">
+<img width="1215" alt="image" src="https://github.com/ruffjs/tio/assets/16883350/afe3ea9c-6f00-4557-aa77-b1daca1868a5">
 
 同时，工具提供了一些常用的 SQL 语句用于选择和参考，如下所示：
 
-<img width="980" alt="image" src="https://github.com/ruffjs/tio/assets/16883350/3a0fd317-b3ec-454b-b35c-463d5da85c46">
+<img width="1215" alt="image" src="https://github.com/ruffjs/tio/assets/16883350/3a0fd317-b3ec-454b-b35c-463d5da85c46">
 
 工具以表格形式呈现查询结果：
 
-<img width="480" alt="标准表格" src="https://github.com/ruffjs/tio/assets/16883350/274e3320-3abb-4c3c-9565-79aab93cd885">
+<img width="1215" alt="标准表格" src="https://github.com/ruffjs/tio/assets/16883350/274e3320-3abb-4c3c-9565-79aab93cd885">
 
-<img width="480" alt="自定义字段" src="https://github.com/ruffjs/tio/assets/16883350/b2216725-2713-4df1-80e0-503cb3804719">
+<img width="1215" alt="自定义字段" src="https://github.com/ruffjs/tio/assets/16883350/b2216725-2713-4df1-80e0-503cb3804719">
 
 ### 操作 Shadow
 
@@ -113,6 +113,6 @@ MQTT 5.0 会展示更多配置项在表单，这里不再列出。
 
 ## 使用
 
-请查看项目目录下的 web/README.md 文件。
+请查看项目目录下的 [web/README.md](https://github.com/ruffjs/tio/blob/develop/web/README.md) 文件。
 
 
