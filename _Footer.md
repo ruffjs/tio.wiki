@@ -1,1 +1,1 @@
-ruff.io
+[ruff.io](https://ruff.io)
