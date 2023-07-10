@@ -1,19 +1,26 @@
 ## 配置认证(必要的)
 ### 服务侧认证
-为了其他后端服务使用 EMQX。
-在 EMQX 的 web 后台中“访问控制--客户端认证” 增加内置数据库认证，添加 tio 等服务的认证用户名和密码。
+为了后端服务（tio、上层业务系统对接 EMQX），
+在 EMQX 的 web 后台中“访问控制--客户端认证” 增加内置数据库认证，添加认证用户名和密码。
 ![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688973040624-dffb33fb-081c-42f6-89b1-61d4a935fab9.png#averageHue=%231b2027&clientId=ue332236c-3d7a-4&from=paste&height=592&id=u4f3ca7f4&originHeight=1184&originWidth=2790&originalType=binary&ratio=2&rotation=0&showTitle=false&size=198117&status=done&style=none&taskId=u9c81f60f-5856-4f30-83bc-07fa0db2e37&title=&width=1395)
-如上图所示：创建内置数据库方式的认证
+如上图所示：创建内置数据库方式的认证  
+
 ![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688983812675-4df70edf-64a6-4d5e-91a8-376c3046448d.png#averageHue=%231b1f26&clientId=ubcfae8eb-58fa-4&from=paste&height=537&id=uacd00b6f&originHeight=1074&originWidth=2774&originalType=binary&ratio=2&rotation=0&showTitle=false&size=162935&status=done&style=none&taskId=u1da991d9-f9d8-4fd9-91b5-4df965a0651&title=&width=1387)
-可在用户管理，为你所需要连接 EMQX 的服务创建用户名和密码（用户名需要以 `$` 开头，以便tio区分服务和设备）
 
-`$tio`用户必须创建，密码与 tio `config.yaml` 中保持一致，以便 tio 服务正常订阅topic
+在用户管理，为需要连接 EMQX 的后端服务创建用户名和密码： 
+- 用户名需要以 `$` 开头，以便 tio 和设备客户端区分
+- 勾选为 “超级用户”，以便服务端可使用所有 topic 
 
-`$business`是你需要连接EMQX的服务用户示例，你可以修改成你想要的用户名保证 `$` 开头即可。你的其他服务可以通过创建的账号订阅相应的topic，以获得 `设备上下线`，`设备上报指标` 等等消息。
+示例中：
+
+- `$tio`用户必须创建，密码与 tio `config.yaml` 中保持一致，以便 tio 与 EMQX 的集成 
+- `$business` 是你需要连接EMQX的上层业务系统的用户示例（可以修改成你想要的用户名保证 `$` 开头即可），以获得 `设备上下线`，`设备上报指标` 等等消息。
 
 
-### 设备侧认证
-为了设备通过认证安全的连接 EMQX ，需要在 EMQX 的web 后台 “访问控制--客户端认证” 增加 MySQL 认证，如下图配置。
+### 设备侧认证 
+
+设备的客户端认证采用集成 tio 的 MySQL 查询的方式。   
+在 EMQX 的web 后台 “访问控制--客户端认证” 增加 MySQL 认证，如下图配置。
 
 其中的 SQL 为
 ```sql
