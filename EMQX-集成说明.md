@@ -1,6 +1,6 @@
 ## 配置认证(必要的)
 ### 服务侧认证
-为了后端服务（tio、上层业务系统对接 EMQX），
+为了后端服务（tio、上层业务系统对接 EMQX）的集成，
 在 EMQX 的 web 后台中“访问控制--客户端认证” 增加内置数据库认证，添加认证用户名和密码。
 ![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688973040624-dffb33fb-081c-42f6-89b1-61d4a935fab9.png#averageHue=%231b2027&clientId=ue332236c-3d7a-4&from=paste&height=592&id=u4f3ca7f4&originHeight=1184&originWidth=2790&originalType=binary&ratio=2&rotation=0&showTitle=false&size=198117&status=done&style=none&taskId=u9c81f60f-5856-4f30-83bc-07fa0db2e37&title=&width=1395)
 如上图所示：创建内置数据库方式的认证  
