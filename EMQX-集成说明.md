@@ -15,3 +15,40 @@ SELECT auth_value as password_hash FROM thing where id = ${username} LIMIT 1
 ```
 
 ![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688973397244-ea5b3696-0620-4e35-b8e1-e3055896c9e4.png#averageHue=%231c2028&clientId=uc481ad60-3505-4&from=paste&height=723&id=u93da7019&originHeight=1446&originWidth=2778&originalType=binary&ratio=2&rotation=0&showTitle=false&size=190346&status=done&style=none&taskId=u108fd0e3-8da0-4145-a38d-af02178c35c&title=&width=1389)
+
+## 保留消息设置(可选的)
+为了防止EMQX所在的服务器异常重启导致消息丢失，推荐 存储方式选用 disc
+![image.png](https://cdn.nlark.com/yuque/0/2023/png/535760/1676800039916-6c5df8b1-687a-4b2d-aa41-7179f8b99f88.png#averageHue=%231c2129&clientId=u8996f713-bb09-4&from=paste&height=812&id=u30298fba&originHeight=1624&originWidth=2720&originalType=binary&ratio=2&rotation=0&showTitle=false&size=241212&status=done&style=none&taskId=u61aa3294-7a6c-4aa2-bf79-c6b78e3f160&title=&width=1360)
+## 消息队列最大长度(可选的)
+为了应对突发大量消息 和 消费端短时间离线或重启的等情况，需要 EMQX 能够缓存足够的消息
+
+- `mqtt.max_mqueue_len`： [参考文档](https://www.emqx.io/docs/zh/v5.0/configuration/configuration-manual.html#zone-mqtt)  emqx web 后台 “功能配置--MQTT--会话--最大消息队列长度” 设置为 100000
+
+      ![image.png](https://cdn.nlark.com/yuque/0/2023/png/535760/1676799294710-064e4eab-af58-4c51-9f7f-2507a9233fdd.png#averageHue=%231e242b&clientId=u8996f713-bb09-4&from=paste&height=210&id=oNZNd&originHeight=1136&originWidth=2246&originalType=binary&ratio=2&rotation=0&showTitle=false&size=243796&status=done&style=none&taskId=u5dced2f6-686b-4df3-95ec-298ce969c43&title=&width=416)
+
+- `force_shutdown.max_message_queue_len`： [参考文档](https://www.emqx.io/docs/zh/v5.0/configuration/configuration-manual.html#broker-force-shutdown)  emqx web 后台无法配置，需要修改 /etc/emqx.conf ( 参照 /etc/emqx-example.conf ）。同时根据需要修改 max_heap_size
+```json
+## @path force_shutdown
+force_shutdown {
+  ## @doc Enable `force_shutdown` feature.
+  ## @path force_shutdown.enable
+  ## @type boolean()
+  ## @default true
+  enable=true
+
+  ## @doc Maximum message queue length.
+  ## @path force_shutdown.max_message_queue_len
+  ## @type 0..inf
+  ## @default 1000
+  max_message_queue_len=100000
+
+  ## @doc Total heap size
+  ## @path force_shutdown.max_heap_size
+  ## @type emqx_schema:wordsize()
+  ## @default 32MB
+  max_heap_size=64MB
+ }
+```
+
+> 需要额外注意的是，如果 eqmx 已经运行过， 直接修改 emqx.conf 改完不生效，要看看 cluster-override.conf 一并修改 [参考文档](https://www.emqx.io/docs/zh/v5.0/configuration/configuration.html#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%BB%8B%E7%BB%8D)，因其会优先覆盖 emqx.conf 的配置。
+
