@@ -6,7 +6,9 @@
 如上图所示：创建内置数据库方式的认证
 ![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688983812675-4df70edf-64a6-4d5e-91a8-376c3046448d.png#averageHue=%231b1f26&clientId=ubcfae8eb-58fa-4&from=paste&height=537&id=uacd00b6f&originHeight=1074&originWidth=2774&originalType=binary&ratio=2&rotation=0&showTitle=false&size=162935&status=done&style=none&taskId=u1da991d9-f9d8-4fd9-91b5-4df965a0651&title=&width=1387)
 可在用户管理，为你所需要连接 EMQX 的服务创建用户名和密码（用户名需要以 `$` 开头，以便tio区分服务和设备）
+
 `$tio`用户必须创建，密码与 tio `config.yaml` 中保持一致，以便 tio 服务正常订阅topic
+
 `$business`是你需要连接EMQX的服务用户示例，你可以修改成你想要的用户名保证 `$` 开头即可。你的其他服务可以通过创建的账号订阅相应的topic，以获得 `设备上下线`，`设备上报指标` 等等消息。
 
 ### 设备侧认证
