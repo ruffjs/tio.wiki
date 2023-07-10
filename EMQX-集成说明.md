@@ -22,7 +22,7 @@ SELECT auth_value as password_hash FROM thing where id = ${username} LIMIT 1
 ## 消息队列最大长度(可选的)
 为了应对突发大量消息 和 消费端短时间离线或重启的等情况，需要 EMQX 能够缓存足够的消息
 
-- `mqtt.max_mqueue_len`： [参考文档](https://www.emqx.io/docs/zh/v5.0/configuration/configuration-manual.html#zone-mqtt)  emqx web 后台 “功能配置--MQTT--会话--最大消息队列长度” 设置为 100000
+- `mqtt.max_mqueue_len`： [参考文档](https://www.emqx.io/docs/zh/v5.0/configuration/configuration-manual.html#zone-mqtt)  emqx web 后台 “功能配置--MQTT--会话--最大消息队列长度” 设置为 100000`
 
       ![image.png](https://cdn.nlark.com/yuque/0/2023/png/535760/1676799294710-064e4eab-af58-4c51-9f7f-2507a9233fdd.png#averageHue=%231e242b&clientId=u8996f713-bb09-4&from=paste&height=210&id=oNZNd&originHeight=1136&originWidth=2246&originalType=binary&ratio=2&rotation=0&showTitle=false&size=243796&status=done&style=none&taskId=u5dced2f6-686b-4df3-95ec-298ce969c43&title=&width=416)
 
