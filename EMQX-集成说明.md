@@ -1,12 +1,15 @@
 ## 配置认证(必要的)
-### 内置数据库认证
+### 服务侧认证
 为了其他后端服务使用 EMQX。
 在 EMQX 的 web 后台中“访问控制--客户端认证” 增加内置数据库认证，添加 tio 等服务的认证用户名和密码。
 ![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688973040624-dffb33fb-081c-42f6-89b1-61d4a935fab9.png#averageHue=%231b2027&clientId=ue332236c-3d7a-4&from=paste&height=592&id=u4f3ca7f4&originHeight=1184&originWidth=2790&originalType=binary&ratio=2&rotation=0&showTitle=false&size=198117&status=done&style=none&taskId=u9c81f60f-5856-4f30-83bc-07fa0db2e37&title=&width=1395)
-（如上图所示：创建内置数据库方式的认证）
-![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688973089482-ebdb8293-2488-4efe-bfe9-9a04a558936e.png#averageHue=%231b1f25&clientId=ue332236c-3d7a-4&from=paste&height=610&id=ud0c4000e&originHeight=1220&originWidth=2760&originalType=binary&ratio=2&rotation=0&showTitle=false&size=178060&status=done&style=none&taskId=u443ad72c-ef71-4796-9212-023af2520eb&title=&width=1380)
-（可在用户管理，为你所需要连接Emqx的服务创建用户名和密码）
-### 设备认证
+如上图所示：创建内置数据库方式的认证
+![image.png](https://cdn.nlark.com/yuque/0/2023/png/27573633/1688983812675-4df70edf-64a6-4d5e-91a8-376c3046448d.png#averageHue=%231b1f26&clientId=ubcfae8eb-58fa-4&from=paste&height=537&id=uacd00b6f&originHeight=1074&originWidth=2774&originalType=binary&ratio=2&rotation=0&showTitle=false&size=162935&status=done&style=none&taskId=u1da991d9-f9d8-4fd9-91b5-4df965a0651&title=&width=1387)
+可在用户管理，为你所需要连接 EMQX 的服务创建用户名和密码（用户名需要以 `$` 开头，以便tio区分服务和设备）
+`$tio`用户必须创建，密码与 tio `config.yaml` 中保持一致，以便 tio 服务正常订阅topic
+`$business`是你需要连接EMQX的服务用户示例，你可以修改成你想要的用户名保证 `$` 开头即可。你的其他服务可以通过创建的账号订阅相应的topic，以获得 `设备上下线`，`设备上报指标` 等等消息。
+
+### 设备侧认证
 为了设备通过认证安全的连接 EMQX ，需要在 EMQX 的web 后台 “访问控制--客户端认证” 增加 MySQL 认证，如下图配置。
 
 其中的 SQL 为
@@ -24,7 +27,7 @@ SELECT auth_value as password_hash FROM thing where id = ${username} LIMIT 1
 
 - `mqtt.max_mqueue_len`： [参考文档](https://www.emqx.io/docs/zh/v5.0/configuration/configuration-manual.html#zone-mqtt)  emqx web 后台 “功能配置--MQTT--会话--最大消息队列长度” 设置为 100000
 
-![image.png](https://cdn.nlark.com/yuque/0/2023/png/535760/1676799294710-064e4eab-af58-4c51-9f7f-2507a9233fdd.png#averageHue=%231e242b&clientId=u8996f713-bb09-4&from=paste&height=210&id=oNZNd&originHeight=1136&originWidth=2246&originalType=binary&ratio=2&rotation=0&showTitle=false&size=243796&status=done&style=none&taskId=u5dced2f6-686b-4df3-95ec-298ce969c43&title=&width=416)
+      ![image.png](https://cdn.nlark.com/yuque/0/2023/png/535760/1676799294710-064e4eab-af58-4c51-9f7f-2507a9233fdd.png#averageHue=%231e242b&clientId=u8996f713-bb09-4&from=paste&height=210&id=oNZNd&originHeight=1136&originWidth=2246&originalType=binary&ratio=2&rotation=0&showTitle=false&size=243796&status=done&style=none&taskId=u5dced2f6-686b-4df3-95ec-298ce969c43&title=&width=416)
 
 - `force_shutdown.max_message_queue_len`： [参考文档](https://www.emqx.io/docs/zh/v5.0/configuration/configuration-manual.html#broker-force-shutdown)  emqx web 后台无法配置，需要修改 /etc/emqx.conf ( 参照 /etc/emqx-example.conf ）。同时根据需要修改 max_heap_size
 ```json
