@@ -72,7 +72,7 @@
    │             │                                   │
    │             │                                   │
    │             │                                   ▼
-WAITING ───► IN_PROGRESS ────────► COMPLETED ────► REMOVING
+WAITING ───► IN_PROGRESS ────────► COMPLETED ────► REMOVING ─────► deleted from tio
    │             │                                   ▲
    │             │                                   │
    │             │                                   │
