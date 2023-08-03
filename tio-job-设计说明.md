@@ -69,13 +69,13 @@
    ┌─────────────────────────────────────────────────┐
    │                                                 │
    │             ┌───────────────────────────────────┤
-   │             │                                   │
+   │             │          delete  force            │
    │             │                                   │
    │             │                                   ▼
-WAITING ───► IN_PROGRESS ────────► COMPLETED ────► REMOVING ─────► deleted from tio
-   │             │                                   ▲
-   │             │                                   │
-   │             │                                   │
+WAITING ───► IN_PROGRESS ────────► COMPLETED ──────► REMOVING ─────► deleted from tio
+   │             │                           delete  ▲
+   │             │ cancel                            │
+   │             │                                   │delete
    │             ▼                                   │
    └───────► CANCELING ──────────► CANCELED ─────────┘
 ```
