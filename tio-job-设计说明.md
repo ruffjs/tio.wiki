@@ -66,18 +66,20 @@
 ## 任务和任务执行状态 [任务和任务执行状态 - AWS IoT Core](https://docs.aws.amazon.com/zh_cn/iot/latest/developerguide/iot-jobs-lifecycle.html)
 **任务状态（Job）**
 ```
-   ┌─────────────────────────────────────────────────┐
-   │                                                 │
-   │             ┌───────────────────────────────────┤
-   │             │          delete  force            │
-   │             │                                   │
-   │             │                                   ▼
-WAITING ───► IN_PROGRESS ────────► COMPLETED ──────► REMOVING ─────► deleted from tio
-   │             │                           delete  ▲
-   │             │ cancel                            │
-   │             │                                   │delete
-   │             ▼                                   │
-   └───────► CANCELING ──────────► CANCELED ─────────┘
+                                           delete
+                  ┌─────────────────────────────────────────────────┐
+                  │                                                 │
+                  │             ┌───────────────────────────────────┤
+                  │             │          delete  force            │
+                  │             │                                   │
+                  │             │                                   ▼
+ create job ──► WAITING ───► IN_PROGRESS ────────► COMPLETED ──────► REMOVING ─────► deleted from tio
+                  │             │                           delete  ▲
+                  │             │ cancel                            │
+                  │             │                                   │delete
+                  │             ▼                                   │
+                  └───────► CANCELING ──────────► CANCELED ─────────┘
+
 ```
 
 
