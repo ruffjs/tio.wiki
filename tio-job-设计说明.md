@@ -220,9 +220,9 @@ type TTask struct {
 ```
 #### 接收任务通知
 接收待执行任务列表通知
-$iothub/things/_thingId_/jobs/notify
-Request: 空
-Response:
+$iothub/things/_thingId_/jobs/notify    
+Request: 空  
+Response:  
 ```json
 {
   "tasks" : [ TTaskSummary ... ],
@@ -230,10 +230,10 @@ Response:
 }
 ```
 
-接收下一个待执行任务通知（按任务状态（IN_PROGRESS > QUEUED）、创建时间排序的第一个）
-$iothub/things/_thingId_/jobs/notify-next
-Request: 空
-Response:
+接收下一个待执行任务通知（按任务状态（IN_PROGRESS > QUEUED）、创建时间排序的第一个）    
+$iothub/things/_thingId_/jobs/notify-next    
+Request: 空    
+Response:    
 ```json
 {
   "tasks" : TTask,
@@ -242,11 +242,11 @@ Response:
 ```
 
 #### 主动获取任务
-获取任务列表
-$iothub/things/_thingId_/jobs/get
-$iothub/things/_thingId_/jobs/get/accepted 和 $iothub/things/_thingId_/jobs/get/rejected
-Request: 空
-Response:
+获取任务列表    
+$iothub/things/_thingId_/jobs/get   
+$iothub/things/_thingId_/jobs/get/accepted 和 $iothub/things/_thingId_/jobs/get/rejected    
+Request: 空    
+Response:    
 ```json
 {
   "inProgressTasks" : [ TTaskSummary ... ], 
@@ -257,7 +257,7 @@ Response:
 ```
 
 获取具体任务
-$iothub/things/_thingId_/jobs/_jobId_/get  ， jobId 为 $next 时获取 next job
+$iothub/things/_thingId_/jobs/_jobId_/get ， jobId 为 $next 时获取 next job    
 ```json
 { 
   "jobId" : "022",
@@ -267,8 +267,8 @@ $iothub/things/_thingId_/jobs/_jobId_/get  ， jobId 为 $next 时获取 next jo
 }
 ```
 
-$iothub/things/_thingId_/jobs/_jobId_/get/accepted 和$iothub/things/_thingId_/jobs/_jobId_/get/rejected
-Response：
+$iothub/things/_thingId_/jobs/_jobId_/get/accepted 和$iothub/things/_thingId_/jobs/_jobId_/get/rejected    
+Response：    
 ```json
 {
   "task": TTask,
@@ -277,8 +277,8 @@ Response：
 }
 ```
 
-//获取并开始下一个任务
-$iothub/things/_thingId_/jobs/start-next
+获取并开始下一个任务    
+$iothub/things/_thingId_/jobs/start-next    
 ```json
 { 
   "statusDetails": {
@@ -288,7 +288,7 @@ $iothub/things/_thingId_/jobs/start-next
   "clientToken": "string"
 }
 ```
-Response:
+Response:    
 ```json
 {
   "task": TTask,
@@ -297,7 +297,7 @@ Response:
 }
 ```
 #### 更新任务
-$iothub/things/_thingId_/jobs/_jobId_/update
+$iothub/things/_thingId_/jobs/_jobId_/update    
 ```json
 {
   "taskId": long,
@@ -311,7 +311,7 @@ $iothub/things/_thingId_/jobs/_jobId_/update
   "clientToken": "string"
 }
 ```
-$iothub/things/_thingId_/jobs/_jobId_/update/accepted 和 $iothub/things/_thingId_/jobs/_jobId_/update/rejected
+$iothub/things/_thingId_/jobs/_jobId_/update/accepted 和 $iothub/things/_thingId_/jobs/_jobId_/update/rejected    
 ```json
 {
   "taskState": TTaskState,
@@ -321,7 +321,7 @@ $iothub/things/_thingId_/jobs/_jobId_/update/accepted 和 $iothub/things/_thingI
 }
 ```
 ### 任务管理 HTTP API
-> 以下做该要说明，具体参见 tio 的 Swagger API 文档
+> 以下做该要说明，具体参见 tio 的 [Swagger API 文档](https://ruffjs.github.io/tio/#/jobs)
 
 #### 数据类型
 ##### JobDetail
